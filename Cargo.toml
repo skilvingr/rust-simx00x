@@ -1,0 +1,26 @@
+[package]
+name = "simx00x"
+version = "0.1.0"
+authors = ["Skilfingr <skilvingr@gmail.com>"]
+edition = "2024"
+description = "A no-std and no-alloc driver for SIM800L GSM modules (and probably similar modules)"
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+categories = ["embedded", "no-std::no-alloc"]
+keywords = ["embedded-hal", "embedded-hal-driver", "gsm", "sim800", "sms"]
+repository = "https://github.com/Skilvingr/rust-simx00x"
+documentation = "https://docs.rs/simx00x"
+
+[features]
+default = []
+defmt = ["dep:defmt", "embedded-io/defmt", "heapless/defmt"]
+
+[dependencies]
+defmt = { version = "1.0.1", optional = true }
+embedded-io = "0.7"
+heapless = { version = "0.9.2" }
+
+[[example]]
+name = "basic"
+path = "examples/basic.rs"
+required-features = ["embedded-io/std"]
