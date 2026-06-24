@@ -14,5 +14,6 @@ Cargo.lock
 *.pdb
 
 .zed
+.vscode
 *.bkp
 *.drawio

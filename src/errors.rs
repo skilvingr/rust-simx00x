@@ -42,14 +42,47 @@ impl<IO: ErrorType> Display for SimError<IO> {
                 f,
                 "An internal String has been used past its maximum capacity: {capacity_error}"
             ),
-            SimError::SmsQueueLimitReached => {
-                write!(f, "SMS queue limit reached. Try again later.")
-            }
-            SimError::ModuleStalled => write!(f, "The SIM is stalled."),
+            SimError::SmsQueueLimitReached => write!(f, "SMS queue limit reached. Try again later."),
+            SimError::ModuleStalled => write!(f, "The module is stalled."),
             SimError::PinNeeded => write!(f, "A PIN code is needed to unlock the SIM."),
-            SimError::AtError(state) => {
-                write!(f, "An AT command returned an error in state {:?}.", state)
-            }
+            SimError::AtError(state) => write!(
+                f,
+                "An AT command returned an error in state {:?}.",
+                state
+            ),
+            SimError::PoweringDown => write!(
+                f,
+                "The SIM is being powered down; no commands can be accepted."
+            ),
+            SimError::PoweredDown => write!(
+                f,
+                "The SIM is powered down. To power it up again, set the DTR pin to high and call the module's `reset()` method."
+            ),
+        }
+    }
+}
+
+#[cfg(feature = "defmt")]
+impl<IO: ErrorType> defmt::Format for SimError<IO> {
+    fn format(&self, f: defmt::Formatter) {
+        use defmt::write;
+
+        match self {
+            SimError::IOError(e) => write!(f, "IO error: {}", defmt::Display2Format(&e)),
+            SimError::FmtError(error) => write!(f, "String fmt error: {}", defmt::Display2Format(&error)),
+            SimError::StringCapacityError(capacity_error) => write!(
+                f,
+                "An internal String has been used past its maximum capacity: {}",
+                capacity_error
+            ),
+            SimError::SmsQueueLimitReached => write!(f, "SMS queue limit reached. Try again later."),
+            SimError::ModuleStalled => write!(f, "The module is stalled."),
+            SimError::PinNeeded => write!(f, "A PIN code is needed to unlock the SIM."),
+            SimError::AtError(state) => write!(
+                f,
+                "An AT command returned an error in state {:?}.",
+                state
+            ),
             SimError::PoweringDown => write!(
                 f,
                 "The SIM is being powered down; no commands can be accepted."

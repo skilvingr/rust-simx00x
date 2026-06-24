@@ -1,6 +1,6 @@
 [package]
 name = "simx00x"
-version = "0.1.0"
+version = "0.1.1"
 authors = ["Skilfingr <skilvingr@gmail.com>"]
 edition = "2024"
 description = "A no-std and no-alloc driver for SIM800L GSM modules (and probably similar modules)"
@@ -16,7 +16,7 @@ default = []
 defmt = ["dep:defmt", "embedded-io/defmt", "heapless/defmt"]
 
 [dependencies]
-defmt = { version = "1.0.1", optional = true }
+defmt = { version = "1", optional = true }
 embedded-io = "0.7"
 heapless = { version = "0.9.2" }
 

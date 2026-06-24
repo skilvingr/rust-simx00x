@@ -205,7 +205,6 @@ impl<
 
         self.watchdog.update(|x| x + 1);
 
-        info!("WATCHDOG: {}", self.watchdog.get()); // TODO: remove me
         if self.watchdog.get() >= 10 {
             if let Some(f) = self.config.module_stalled_callback.as_mut() {
                 if f() {
